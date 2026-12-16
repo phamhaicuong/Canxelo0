@@ -1,4 +1,4 @@
-name: Build SwiftUI Template
+name: Build iOS IPA
 
 on:
   push:
@@ -8,14 +8,42 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-macos:
+  build-ipa:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Show Swift version
-        run: swift --version
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Build package
-        run: swift build
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project FourToggleTemplate.xcodeproj \
+            -scheme FourToggleTemplate \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Build/Products/Release-iphoneos/FourToggleTemplate.app build/Payload/
+          cd build
+          zip -r ../FourToggleTemplate.ipa Payload
+          ls -lh ../FourToggleTemplate.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FourToggleTemplate-unsigned-ipa
+          path: FourToggleTemplate.ipa
+          if-no-files-found: error

@@ -1,12 +1,14 @@
 # Swift Package Manager & Xcode
 .DS_Store
 /.build
+/build
 /Packages
 xcuserdata/
 DerivedData/
 .swiftpm/
 *.xcodeproj
 *.xcworkspace
+*.ipa
 
 # Template runtime backups
 .template_backups/

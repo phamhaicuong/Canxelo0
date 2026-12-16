@@ -12,34 +12,38 @@ public struct ToggleBoardView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            headerBar
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                headerBar
 
-            LazyVGrid(columns: columns, spacing: 14) {
-                ForEach(viewModel.slots) { slot in
-                    ToggleSlotCard(
-                        slot: slot,
-                        hasBackup: viewModel.hasBackup(for: slot.id),
-                        onToggle: { isOn in
-                            viewModel.setToggle(isOn, for: slot.id)
-                        },
-                        onSelectAction: { action in
-                            viewModel.selectAction(action, for: slot.id)
-                        },
-                        onBackup: {
-                            viewModel.backupSlot(slot.id)
-                        },
-                        onRestore: {
-                            viewModel.restoreSlot(slot.id)
-                        }
-                    )
+                LazyVGrid(columns: columns, spacing: 14) {
+                    ForEach(viewModel.slots) { slot in
+                        ToggleSlotCard(
+                            slot: slot,
+                            hasBackup: viewModel.hasBackup(for: slot.id),
+                            onToggle: { isOn in
+                                viewModel.setToggle(isOn, for: slot.id)
+                            },
+                            onSelectAction: { action in
+                                viewModel.selectAction(action, for: slot.id)
+                            },
+                            onBackup: {
+                                viewModel.backupSlot(slot.id)
+                            },
+                            onRestore: {
+                                viewModel.restoreSlot(slot.id)
+                            }
+                        )
+                    }
                 }
-            }
 
-            logPanel
+                logPanel
+            }
+            .padding(18)
         }
-        .padding(18)
+        #if os(macOS)
         .frame(minWidth: 560, minHeight: 520)
+        #endif
     }
 
     private var headerBar: some View {
