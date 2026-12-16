@@ -1,0 +1,13 @@
+# Swift Package Manager & Xcode
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+
+# Template runtime backups
+.template_backups/
+DemoTargets/
